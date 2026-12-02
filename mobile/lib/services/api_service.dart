@@ -1,17 +1,17 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 import '../models/enhance_result.dart';
 
 class ApiService {
-  // For Android emulator use 10.0.2.2, for real device use your PC's local IP
-  static const String _baseUrl = 'http://10.0.2.2:8000';
+  static String _currentUrl = kIsWeb
+      ? 'http://localhost:8000'
+      : 'http://10.0.2.2:8000';
 
   static void setBaseUrl(String url) {
     _currentUrl = url;
   }
-
-  static String _currentUrl = _baseUrl;
 
   static Future<EnhanceResult> enhanceImage(File imageFile) async {
     final uri = Uri.parse('$_currentUrl/api/enhance');
